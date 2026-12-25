@@ -24,5 +24,10 @@ needs firefox 142 or newer. to turn it off, use the switch in `about:addons`.
 ## what stays cased
 
 - rich text editors (e.g. gmail's compose box). sites can read these back as displayed, so lowercasing them could change what you actually send.
+- first letters or first lines that a site's own styling capitalises. covering these slowed busy pages down too much.
 - text inside images, video and canvas (e.g. google docs)
 - firefox itself: tab titles, menus, tooltips, and pages it blocks extensions on, such as `about:` pages and addons.mozilla.org
+
+## known issue
+
+a site's own code can read text as it's displayed (`innerText`), so it may see "buy now" where it expects "Buy Now". if something on a site stops responding, switch chucase off in `about:addons` and reload the page to check.

@@ -1,11 +1,11 @@
-/* Injected as a user stylesheet, so it beats page styles and reaches shadow DOM. */
+/* Injected as a user stylesheet, so it beats page styles and reaches shadow DOM.
+   ::first-letter and ::first-line are left out on purpose: matching them everywhere
+   makes busy pages about 4x slower to update. */
 *,
 ::before,
 ::after,
 ::placeholder,
-::file-selector-button,
-:not(:read-write)::first-letter,
-:not(:read-write)::first-line {
+::file-selector-button {
   text-transform: lowercase !important;
   /* small-caps would draw lowercase letters as little capitals */
   font-variant-caps: normal !important;
