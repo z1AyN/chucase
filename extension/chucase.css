@@ -1,0 +1,19 @@
+/* Injected as a user stylesheet, so it beats page styles and reaches shadow DOM. */
+*,
+::before,
+::after,
+::placeholder,
+::file-selector-button,
+:not(:read-write)::first-letter,
+:not(:read-write)::first-line {
+  text-transform: lowercase !important;
+  /* small-caps would draw lowercase letters as little capitals */
+  font-variant-caps: normal !important;
+}
+
+/* Rich text editors (chat and email boxes) are left alone: sites read them with
+   innerText, which includes text-transform, so what you send would really change.
+   Plain inputs and textareas are safe because .value keeps the real casing. */
+:read-write:not(input, textarea) {
+  text-transform: none !important;
+}

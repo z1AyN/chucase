@@ -1,0 +1,29 @@
+{
+  "manifest_version": 2,
+  "name": "chucase",
+  "version": "1.0.0",
+  "description": "shows every web page in lowercase. purely cosmetic.",
+  "icons": {
+    "48": "icon.svg",
+    "96": "icon.svg"
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "chucase@z1ayn.github.io",
+      "strict_min_version": "142.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "css": ["chucase.css"],
+      "css_origin": "user",
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ]
+}
